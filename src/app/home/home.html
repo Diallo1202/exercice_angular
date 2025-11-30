@@ -1,0 +1,82 @@
+<div class="container">
+  <!-- Si l'utilisateur est connecté -->
+  <div class="welcome-card" *ngIf="isLoggedIn">
+    <div class="welcome-header">
+      <h2>🎉 Bienvenue sur votre espace !</h2>
+      <p class="welcome-subtitle">Ravi de vous revoir parmi nous</p>
+    </div>
+    
+    <div class="user-info">
+      <div class="info-item">
+        <span class="icon">👤</span>
+        <div class="info-content">
+          <span class="label">Nom</span>
+          <span class="value">{{ user.nom || 'Utilisateur' }}</span>
+        </div>
+      </div>
+      
+      <div class="info-item">
+        <span class="icon">📧</span>
+        <div class="info-content">
+          <span class="label">Email</span>
+          <span class="value">{{ user.email }}</span>
+        </div>
+      </div>
+      
+      <div class="info-item">
+        <span class="icon">📅</span>
+        <div class="info-content">
+          <span class="label">Date de connexion</span>
+          <span class="value">{{ currentDate }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn logout-btn" (click)="logout()">
+        🚪 Se déconnecter
+      </button>
+    </div>
+  </div>
+
+  <!-- Si l'utilisateur n'est PAS connecté -->
+  <div class="welcome-card" *ngIf="!isLoggedIn">
+    <div class="welcome-header">
+      <h2>👋 Bienvenue !</h2>
+      <p class="welcome-subtitle">Découvrez notre plateforme</p>
+    </div>
+    
+    <div class="guest-content">
+      <div class="feature-icon">🚀</div>
+      <h3>Rejoignez-nous dès maintenant</h3>
+      <p class="description">
+        Créez votre compte gratuitement et profitez de tous nos services.
+        Une expérience simple, rapide et sécurisée vous attend !
+      </p>
+      
+      <div class="cta-buttons">
+        <button class="btn primary-btn" routerLink="/register">
+          ✨ S'inscrire gratuitement
+        </button>
+        <button class="btn secondary-btn" routerLink="/login">
+          🔑 Se connecter
+        </button>
+      </div>
+
+      <div class="features-list">
+        <div class="feature-item">
+          <span class="check-icon">✓</span>
+          <span>Inscription rapide et facile</span>
+        </div>
+        <div class="feature-item">
+          <span class="check-icon">✓</span>
+          <span>Interface moderne et intuitive</span>
+        </div>
+        <div class="feature-item">
+          <span class="check-icon">✓</span>
+          <span>Sécurité optimale de vos données</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

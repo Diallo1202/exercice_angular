@@ -1,0 +1,42 @@
+<div class="container">
+  <h2>🔑 Connexion</h2>
+  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label for="email">Email</label>
+      <input 
+        type="email" 
+        id="email" 
+        formControlName="email"
+        [class.invalid]="email?.invalid && email?.touched"
+        placeholder="exemple@email.com"
+      >
+      <span class="error-message" *ngIf="email?.invalid && email?.touched">
+        <span *ngIf="email?.errors?.['required']">L'email est obligatoire</span>
+        <span *ngIf="email?.errors?.['email']">Format email invalide</span>
+      </span>
+    </div>
+
+    <div class="form-group">
+      <label for="password">Mot de passe</label>
+      <input 
+        type="password" 
+        id="password" 
+        formControlName="password"
+        [class.invalid]="password?.invalid && password?.touched"
+        placeholder="Minimum 6 caractères"
+      >
+      <span class="error-message" *ngIf="password?.invalid && password?.touched">
+        <span *ngIf="password?.errors?.['required']">Le mot de passe est obligatoire</span>
+        <span *ngIf="password?.errors?.['minlength']">Minimum 6 caractères requis</span>
+      </span>
+    </div>
+
+    <button type="submit" class="btn" [disabled]="loginForm.invalid">
+      Se connecter
+    </button>
+  </form>
+
+  <p class="link-text">
+    Pas encore de compte ? <a routerLink="/register">S'inscrire</a>
+  </p>
+</div>
